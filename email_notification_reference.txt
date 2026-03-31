@@ -1,0 +1,42 @@
+Failure Email Subject:
+[ALERT][SP INGESTION][FAILED] Site: {SiteName} | RunId: {RunId}
+
+Timeout Email Subject:
+[ALERT][SP INGESTION][TIMEOUT] Site: {SiteName} | Duration Exceeded
+
+Email Content:
+
+Hello Team,
+A SharePoint ingestion job has encountered an issue and requires attention.
+⚠️ Failure Type: Infrastructure Error (error_infra)
+📌 Error Summary:
+HTTP 503 from SharePoint API during file retrieval
+Retry attempts exhausted (Max retries: 5)
+
+📊 Processing Summary:
+Total Files Detected: 2,145
+Successfully Processed: 1,320
+Failed Files: 0
+Remaining Files (Not Processed): 825
+
+🔍 Last Successful Checkpoint:
+Library: /Shared Documents/Reports
+File: report_2025_Q4.pdf
+Timestamp: 2026-03-30 10:12 UTC
+
+🛠️ Recommended Actions:
+Verify SharePoint site availability and API health
+Check network connectivity and throttling (HTTP 429/503)
+Retry ingestion using the Run ID or via the retry endpoint
+Review logs for detailed stack trace
+
+🔗 Quick Links:
+ADF Pipeline Run:
+Databricks Job Logs:
+Cosmos DB Record (Site Status):
+
+📌 Notes:
+This site is currently marked as FAILED and is unavailable for downstream usage.
+Partial data has been staged but not fully indexed.
+Regards,
+SharePoint Ingestion Pipeline
